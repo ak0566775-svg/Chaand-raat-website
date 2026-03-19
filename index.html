@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chand Raat Mubarak, Shanzay 🌙</title>
+    <style>
+        /* --- General Styles --- */
+        :root {
+            --bg-color: #050a18;
+            --gold: #d4af37;
+            --soft-white: #f0f0f0;
+            --deep-blue: #0a192f;
+            --glow: 0 0 15px rgba(212, 175, 55, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background: radial-gradient(circle at center, var(--deep-blue), var(--bg-color));
+            color: var(--soft-white);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* --- CSS Moon --- */
+        .moon {
+            position: fixed;
+            top: 50px;
+            right: 50px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            box-shadow: 15px 15px 0 0 var(--gold);
+            filter: drop-shadow(0 0 10px var(--gold));
+            z-index: 1;
+            animation: moonGlow 4s infinite alternate;
+        }
+
+        @keyframes moonGlow {
+            from { filter: drop-shadow(0 0 10px var(--gold)); }
+            to { filter: drop-shadow(0 0 20px var(--gold)); }
+        }
+
+        /* --- Stars Background --- */
+        #star-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* --- Page Management --- */
+        .container {
+            width: 90%;
+            max-width: 600px;
+            z-index: 10;
+            position: relative;
+        }
+
+        section {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Typography --- */
+        h1 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            text-shadow: var(--glow);
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .highlight {
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* --- Buttons --- */
+        .nav-btns {
+            margin-top: 30px;
+        }
+
+        button {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 5px;
+            border-radius: 20px;
+        }
+
+        button:hover {
+            background: var(--gold);
+            color: var(--bg-color);
+            box-shadow: var(--glow);
+        }
+
+        /* --- Floating Hearts --- */
+        .heart {
+            position: absolute;
+            color: rgba(212, 175, 55, 0.4);
+            font-size: 20px;
+            animation: floatUp 5s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Typing Animation --- */
+        .typing::after {
+            content: "|";
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* --- Surprise Page Reveal --- */
+        #hidden-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px dashed var(--gold);
+            animation: zoomIn 1s forwards;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            p { font-size: 1rem; }
+            .moon { width: 50px; height: 50px; top: 20px; right: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="moon"></div>
+    <div id="star-container"></div>
+
+    <div class="container">
+        
+        <!-- Page 1 -->
+        <section id="page1" class="active">
+            <h1>Chand Raat Mubarak, Shanzay 🌙</h1>
+            <p>As the moon appears to announce the joy of Eid, I find my heart turning towards you.</p>
+            <div class="nav-btns">
+                <button onclick="nextPage()">Start the Journey</button>
+            </div>
+        </section>
+
+        <!-- Page 2 -->
+        <section id="page2">
+            <h1>The First Thought</h1>
+            <p>Do you know? While everyone is busy looking at the sky for the moon, <span class="highlight">you</span> are the first thought that enters my mind.</p>
+            <div class="nav-btns">
+                <button onclick="prevPage()">Back</button>
+                <button onclick="nextPage()">Next</button>
+            </div>
+        </section>
+
+        <!-- Page 3 -->
+        <section id="page3">
+            <h1>What You Mean to Me</h1>
+            <p>In this vast universe, you are my peaceful corner. Shanzay, you aren't just a part of my life; you are the soul that makes my world beautiful.</p>
+            <div class="nav-btns">
+                <button onclick="prevPage()">Back</button>
+                <button onclick="nextPage()">Next</button>
+            </div>
+        </section>
+
+        <!-- Page 4 -->
+        <section id="page4">
+            <h1>Chand Raat Feelings</h1>
+            <p>There is a special kind of magic in the air tonight. It reminds me of the sparkle in your eyes and the warmth of your voice. The moon is bright, but it pales in comparison to you.</p>
+            <div class="nav-btns">
+                <button onclick="prevPage()">Back</button>
+                <button onclick="nextPage()">Next</button>
+            </div>
+        </section>
+
+        <!-- Page 5 -->
+        <section id="page5">
+            <h1>Our Memories</h1>
+            <p>I was just thinking about all our late-night talks and the way you laugh. Every moment spent with you is a treasure I keep locked in my heart. This Chand Raat adds another beautiful memory to our story.</p>
+            <div class="nav-btns">
+                <button onclick="prevPage()">Back</button>
+                <button onclick="nextPage()">Next</button>
+            </div>
+        </section>
+
+        <!-- Page 6 -->
+        <section id="page6">
+            <h1>What I Love About You</h1>
+            <p>I love your kindness... <br> I love how you understand me... <br> I love your beautiful smile... <br> I love the person I become when I am with you.</p>
+            <div class="nav-btns">
+                <button onclick="prevPage()">Back</button>
+                <button onclick="nextPage()">Next</button>
+            </div>
+        </section>
+
+        <!-- Page 7 -->
+        <section id="page7">
+            <h1>For Your Family</h1>
+            <p>On this blessed night, I also send my sincerest wishes to your family. May their lives be filled with the same happiness and light that you bring into mine.</p>
+            <div class="nav-btns">
+                <button onclick="prevPage()">Back</button>
+                <button onclick="nextPage()">Next</button>
+            </div>
+        </section>
+
+        <!-- Page 8 -->
+        <section id="page8">
+            <h1>My Promises</h1>
+            <p>I promise to be your strength when you are weak, your smile when you are sad, and your constant companion through all the Eids of our lives.</p>
+            <div class="nav-btns">
+                <button onclick="prevPage()">Back</button>
+                <button onclick="nextPage()">Next</button>
+            </div>
+        </section>
+
+        <!-- Page 9 -->
+        <section id="page9">
+            <h1>A Little Surprise</h1>
+            <p>I have a secret message for you...</p>
+            <button onclick="revealSurprise()">Click Me ❤️</button>
+            <div id="hidden-message">
+                <p>"Shanzay, you are my moon, my stars, and my entire sky. I love you more than words can express."</p>
+            </div>
+            <div class="nav-btns">
+                <button onclick="prevPage()">Back</button>
+                <button onclick="nextPage()">Next</button>
+            </div>
+        </section>
+
+        <!-- Page 10 -->
+        <section id="page10">
+            <h1>Forever Yours</h1>
+            <p id="typing-text"></p>
+            <p style="margin-top: 40px; font-size: 1.5rem;" class="highlight">Forever Yours, Awais 💖</p>
+            <div class="nav-btns">
+                <button onclick="goToStart()">Read Again</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- Star Generation ---
+        const starContainer = document.getElementById('star-container');
+        const starCount = 150;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+            starContainer.appendChild(star);
+        }
+
+        // --- Heart Generation ---
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 1000);
+
+        // --- Navigation Logic ---
+        let currentPage = 1;
+        const totalPages = 10;
+
+        function updatePage() {
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`page${currentPage}`).classList.add('active');
+            
+            if(currentPage === 10) {
+                typeWriter();
+            }
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+                updatePage();
+            }
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updatePage();
+            }
+        }
+
+        function goToStart() {
+            currentPage = 1;
+            document.getElementById('hidden-message').style.display = 'none';
+            updatePage();
+        }
+
+        function revealSurprise() {
+            document.getElementById('hidden-message').style.display = 'block';
+        }
+
+        // --- Typing Effect ---
+        const finalNote = "This Chand Raat is special because I have you. May our lives be as bright as the moon tonight. I can't wait to spend every tomorrow with you.";
+        let index = 0;
+
+        function typeWriter() {
+            const element = document.getElementById('typing-text');
+            if (index < finalNote.length) {
+                element.innerHTML += finalNote.charAt(index);
+                index++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+    </script>
+</body>
+</html>
